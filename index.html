@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Coal vs Ethylene</title>
+    <style>
+      .coal {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        background: #222222;
+        border: 5px solid #444444;
+        border-radius: 50%;
+      }
+      .fruit {
+        display: inline-block;
+        width: 80px;
+        height: 80px;
+        background: #7a542e;
+        border: 6px solid #4a3219;
+        border-radius: 50%;
+      }
+      /* why does css hate me */
+      .bar {
+        height: 30px;
+        background: #2f9e44;
+        border-radius: 15px;
+      }
+      .badBar {
+        background: #c92a2a;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Can coal save your fruit?</h1>
+    <p>Fruit makes a gas called ethylene that makes it spoil faster. Activated coal has tons of tiny holes that trap that gas.</p>
+    <p>Drag the slider to add more coal (in grams):</p>
+
+    <input type="range" id="coal" min="0" max="18" value="0">
+
+    <p>Coal: <span id="coalLabel">0</span> grams</p>
+    <p>Ethylene trapped: <span id="trapped">0</span>%</p>
+    <p>Ethylene left in the box: <span id="left">100</span>%</p>
+    <p>Estimated days fresh: <span id="days">4.0</span> days (instead of 4 days)</p>
+
+    <p>Your coal (grows as you add more):</p>
+    <div class="coal" id="coalCircle"></div>
+
+    <p>Your fruit:</p>
+    <div class="fruit" id="fruit"></div>
+
+    <p>Ethylene trapped by coal:</p>
+    <div class="bar" id="trappedBar" style="width: 0px"></div>
+
+    <p>Ethylene left rotting the fruit:</p>
+    <div class="bar badBar" id="leftBar" style="width: 200px"></div>
+
+    <h2 id="verdict">Ethylene wins! Fruit spoils fast!</h2>
+
+    <script>
+      const slider = document.getElementById("coal");
+      const coalLabel = document.getElementById("coalLabel");
+      const trappedText = document.getElementById("trapped");
+      const leftText = document.getElementById("left");
+      const daysText = document.getElementById("days");
+      const coalCircle = document.getElementById("coalCircle");
+      const fruit = document.getElementById("fruit");
+      const trappedBar = document.getElementById("trappedBar");
+      const leftBar = document.getElementById("leftBar");
+      const verdict = document.getElementById("verdict");
+
+      slider.addEventListener("input", () => {
+        const grams = slider.value;
+        const trapped = grams * 5;
+        const left = 100 - trapped;
+        const days = 4 + trapped * 0.06;
+
+        // oh my lord this math hurt my brain
+        coalLabel.textContent = grams;
+        trappedText.textContent = trapped;
+        leftText.textContent = left;
+        daysText.textContent = days.toFixed(1);
+
+        coalCircle.style.width = 20 + grams * 5 + "px";
+        coalCircle.style.height = 20 + grams * 5 + "px";
+
+        trappedBar.style.width = trapped * 2 + "px";
+        leftBar.style.width = left * 2 + "px";
+
+        if (trapped > left) {
+          verdict.textContent = "Coal wins! Fruit stays fresh longer!";
+          fruit.style.background = "#f6e05e";
+          fruit.style.borderColor = "#c89b2c";
+        } else {
+          verdict.textContent = "Ethylene wins! Fruit spoils fast!";
+          fruit.style.background = "#7a542e";
+          fruit.style.borderColor = "#4a3219";
+        }
+      });
+    </script>
+  </body>
+</html>
